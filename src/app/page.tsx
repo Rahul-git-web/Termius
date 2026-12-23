@@ -19,7 +19,7 @@ export default function Home() {
       <SkillsSection />
 
       {/* Featured Projects Section */}
-      <ProjectsSection limit={4} showAllCta={true} />
+      <ProjectsSection showAllCta={true} />
 
       {/* Professional Experience Section */}
       <ExperienceSection />

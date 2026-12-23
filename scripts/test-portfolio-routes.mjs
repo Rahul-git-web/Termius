@@ -11,7 +11,7 @@ const routesToTest = [
   { path: "/skills", expected: 200, label: "Skills Page" },
   { path: "/projects", expected: 200, label: "Projects Catalog Page" },
   { path: "/projects/workcomposer", expected: 200, label: "Project: WorkComposer" },
-  { path: "/projects/space-explorer", expected: 200, label: "Project: Space Explorer" },
+  { path: "/projects/space-explorer", expected: 404, label: "Removed Project: Space Explorer 404" },
   { path: "/projects/heygen-video-ai", expected: 200, label: "Project: HeyGen / Video AI" },
   { path: "/projects/butterfly-world", expected: 200, label: "Project: Butterfly World" },
   { path: "/projects/notes-app", expected: 200, label: "Project: Notes App" },

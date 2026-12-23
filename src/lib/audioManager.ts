@@ -1,9 +1,9 @@
 /**
  * Global Audio Manager for Background Music
- * Rahul Yadav — Full Stack Developer Portfolio
+ * Termius — Full Stack Developer Portfolio
  *
- * Selected Track: Relaxing Krishna Flute Music
- * Expected Audio Path: /audio/krishna-flute.mp3
+ * Selected Track: Deep Space Cosmic Ambient (bundled royalty-free synthesized drone)
+ * Expected Audio Path: /audio/space-explorer-ambient.wav
  *
  * Guarantees:
  * - Single audio element singleton (no overlapping tracks)
@@ -27,7 +27,7 @@ export interface AudioPlaybackState {
 
 type AudioListener = (state: AudioPlaybackState) => void;
 
-export const AUDIO_TRACK_SRC = "/audio/krishna-flute.mp3";
+export const AUDIO_TRACK_SRC = "/audio/space-explorer-ambient.wav";
 const STORAGE_KEY = "portfolio_music_enabled";
 
 class AudioManager {

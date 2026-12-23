@@ -231,7 +231,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "Focused on straightforward navigation and minimal friction for organizing work",
       ],
       challengesAndSolutions: [],
-      relatedProjectSlugs: ["space-explorer", "notes-app", "notepad-app"],
+      relatedProjectSlugs: ["notes-app", "notepad-app", "heygen-video-ai"],
       liveUrl: "https://workcomposer.mydevsystems.com/",
       githubUrl: undefined,
       isInternalRoute: false,
@@ -246,78 +246,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
     },
     {
-      id: "space-explorer",
-      slug: "space-explorer",
-      title: "Space Explorer",
-      displayOrder: 2,
-      shortDescription:
-        "Full-stack astronomical platform featuring interactive planetary catalogs, galaxy explorers, historic mission timelines, astronaut directories, and production REST APIs.",
-      fullDescription:
-        "Space Explorer is a comprehensive full-stack astronomical application engineered with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and MySQL via Prisma ORM 7. It delivers high-performance deep-space educational catalogs, detailed planetary metrics, mission expedition archives, and robust REST APIs with strict parameter whitelisting, bounded pagination, and standardized JSON envelopes.",
-      problemSolved:
-        "Fragmented open astronomical data is often difficult for enthusiasts and students to explore seamlessly. Space Explorer unifies planets, galaxies, historical missions, and astronaut biographical connections into a cohesive, responsive web platform backed by a relational database and type-safe APIs.",
-      category: "Full Stack",
-      technologies: [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS v4",
-        "MySQL 8.4",
-        "Prisma ORM 7",
-        "REST APIs",
-      ],
-      features: [
-        "Interactive solar system explorer with planetary metrics, orbital periods, and satellite counts",
-        "Deep space galaxies catalog with morphological classifications and light-year distances",
-        "Historical space expeditions timeline with agency filtering and launch vehicle specs",
-        "Astronaut profile directory linked with mission participation join tables",
-        "Production REST APIs with query parameter whitelisting, pagination, and error envelopes",
-        "Mobile-first responsive interface with cosmic glassmorphic aesthetics and starfield canvas",
-      ],
-      architecture: [
-        "Next.js 16 App Router leveraging React Server Components and Turbopack compiler",
-        "MySQL 8.4 LTS relational storage accessed through Prisma MariaDB custom driver adapter",
-        "Standardized REST API route handlers with parameter validation and zero credential exposure",
-        "Custom design tokens utilizing Tailwind CSS v4 theme variables and Lucide icons",
-      ],
-      implementationHighlights: [
-        "Architected idempotent database seeding script verifying zero duplicate records on repeated execution",
-        "Constructed standardized API response envelope utility guaranteeing uniform payload structures",
-        "Implemented strict query sanitization and parameter bounds checking (limit 1-50, page >= 1)",
-      ],
-      challengesAndSolutions: [
-        {
-          challenge:
-            "Ensuring compatibility between Prisma 7 driver adapters and Next.js Turbopack build-time prerendering.",
-          solution:
-            "Configured isolated client singleton patterns and re-threw Next.js internal control-flow exceptions to avoid prerendering bailout false positives.",
-        },
-        {
-          challenge:
-            "Maintaining relational referential integrity across astronauts and expeditions without artificial orphan records.",
-          solution:
-            "Designed composite unique join constraints in Prisma schema and verified relational lookups via automated integration test scripts.",
-        },
-      ],
-      relatedProjectSlugs: ["notes-app", "heygen-video-ai", "sahayak-ai"],
-      liveUrl: "/planets",
-      isInternalRoute: true,
-      githubUrl: undefined,
-      featured: true,
-      imagePath: "/images/projects/space-explorer.svg",
-      imageAlt: "Space Explorer Astronomical Platform Interface Preview",
-      accentColor: "cyan",
-      audioTrack: {
-        src: "/audio/space-explorer-ambient.wav",
-        title: "Deep Space Cosmic Ambient",
-        description: "Planetary drone and deep-space celestial harmonics.",
-      },
-    },
-    {
       id: "heygen-video-ai",
       slug: "heygen-video-ai",
       title: "HeyGen / Video AI Tools",
-      displayOrder: 3,
+      displayOrder: 2,
       shortDescription:
         "AI-driven video synthesis workflows and synthetic avatar generation interface connecting generative media APIs with interactive frontend controls.",
       fullDescription:
@@ -356,7 +288,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "Implemented an exponential backoff polling strategy with clean visual progress states and user cancellation support.",
         },
       ],
-      relatedProjectSlugs: ["sahayak-ai", "space-explorer", "butterfly-world"],
+      relatedProjectSlugs: ["sahayak-ai", "butterfly-world", "workcomposer"],
       liveUrl: undefined,
       githubUrl: undefined,
       featured: true,
@@ -409,7 +341,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "Applied CSS will-change properties strategically and throttled canvas particle calculations when user is idle or out of viewport.",
         },
       ],
-      relatedProjectSlugs: ["notepad-app", "notes-app", "space-explorer"],
+      relatedProjectSlugs: ["notepad-app", "notes-app", "heygen-video-ai"],
       liveUrl: undefined,
       githubUrl: undefined,
       featured: true,
@@ -467,7 +399,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "Wrapped storage transactions in defensive try-catch handlers with data sanitization before writing to LocalStorage.",
         },
       ],
-      relatedProjectSlugs: ["notepad-app", "space-explorer", "sahayak-ai"],
+      relatedProjectSlugs: ["notepad-app", "sahayak-ai", "workcomposer"],
       liveUrl: undefined,
       githubUrl: undefined,
       featured: true,
@@ -519,7 +451,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "Debounced local storage writes by 300ms while keeping internal React state immediately responsive.",
         },
       ],
-      relatedProjectSlugs: ["notes-app", "butterfly-world", "space-explorer"],
+      relatedProjectSlugs: ["notes-app", "butterfly-world", "sahayak-ai"],
       liveUrl: undefined,
       githubUrl: undefined,
       featured: false,
@@ -570,7 +502,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "Stored chat session history in client state with clear retry buttons when a network response fails.",
         },
       ],
-      relatedProjectSlugs: ["heygen-video-ai", "space-explorer", "notes-app"],
+      relatedProjectSlugs: ["heygen-video-ai", "notes-app", "workcomposer"],
       liveUrl: undefined,
       githubUrl: undefined,
       featured: true,

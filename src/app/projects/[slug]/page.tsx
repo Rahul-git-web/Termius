@@ -10,7 +10,6 @@ import {
   Layers,
   Code2,
   Sparkles,
-  Compass,
   Lightbulb,
   AlertTriangle,
   ArrowRight,
@@ -176,40 +175,6 @@ async function ProjectDetailContent({ params }: ProjectPageProps) {
               <span className="text-xs font-mono dark:text-slate-500 text-slate-500 px-3 py-2 rounded-xl border dark:border-white/[0.06] border-slate-200 dark:bg-white/[0.02] bg-slate-50">
                 Repository: Private / Client Work
               </span>
-            )}
-
-            {/* If Space Explorer, show direct sub-catalog jumps */}
-            {project.id === "space-explorer" && (
-              <div className="flex flex-wrap items-center gap-2 w-full pt-3 mt-1 border-t dark:border-white/[0.06] border-slate-200">
-                <span className="text-xs font-mono dark:text-cyan-400 text-indigo-600 mr-1 flex items-center gap-1">
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>Explore Modules:</span>
-                </span>
-                <Link
-                  href="/planets"
-                  className="text-xs px-2.5 py-1 rounded-lg dark:bg-cyan-500/10 bg-cyan-50 dark:text-cyan-300 text-cyan-800 border dark:border-cyan-500/20 border-cyan-200 hover:bg-cyan-100 transition-colors"
-                >
-                  Planets
-                </Link>
-                <Link
-                  href="/galaxies"
-                  className="text-xs px-2.5 py-1 rounded-lg dark:bg-purple-500/10 bg-purple-50 dark:text-purple-300 text-purple-800 border dark:border-purple-500/20 border-purple-200 hover:bg-purple-100 transition-colors"
-                >
-                  Galaxies
-                </Link>
-                <Link
-                  href="/missions"
-                  className="text-xs px-2.5 py-1 rounded-lg dark:bg-indigo-500/10 bg-indigo-50 dark:text-indigo-300 text-indigo-800 border dark:border-indigo-500/20 border-indigo-200 hover:bg-indigo-100 transition-colors"
-                >
-                  Missions
-                </Link>
-                <Link
-                  href="/astronauts"
-                  className="text-xs px-2.5 py-1 rounded-lg dark:bg-emerald-500/10 bg-emerald-50 dark:text-emerald-300 text-emerald-800 border dark:border-emerald-500/20 border-emerald-200 hover:bg-emerald-100 transition-colors"
-                >
-                  Astronauts
-                </Link>
-              </div>
             )}
           </div>
         </div>

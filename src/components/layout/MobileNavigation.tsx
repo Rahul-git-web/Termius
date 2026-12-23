@@ -113,16 +113,16 @@ export function MobileNavigation({
           </p>
           <div className="flex flex-col gap-2">
             <Link
-              href="/projects/space-explorer"
+              href="/projects/workcomposer"
               onClick={onClose}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                pathname.includes("space-explorer")
+                pathname.includes("workcomposer")
                   ? "dark:bg-indigo-500/10 dark:text-indigo-300 dark:border dark:border-indigo-500/25 bg-indigo-50 text-indigo-700 border border-indigo-200"
                   : "dark:text-slate-300 text-slate-700 hover:dark:text-white hover:text-slate-950 dark:hover:bg-white/[0.04] hover:bg-slate-100"
               }`}
             >
-              <FolderGit2 className="w-4 h-4 text-cyan-400" />
-              <span>Space Explorer Platform</span>
+              <FolderGit2 className="w-4 h-4 dark:text-cyan-400 text-indigo-600" />
+              <span>WorkComposer Live App</span>
             </Link>
           </div>
         </div>
