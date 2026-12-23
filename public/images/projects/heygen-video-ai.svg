@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070314"/>
+      <stop offset="50%" stop-color="#140728"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="purple-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="glass-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-ai)"/>
+
+  <!-- Video timeline mockup panel -->
+  <rect x="80" y="70" width="640" height="200" rx="16" fill="url(#glass-ai)" stroke="#a855f7" stroke-width="1" stroke-opacity="0.3"/>
+
+  <!-- Left: Avatar Node -->
+  <circle cx="160" cy="150" r="44" fill="#1e1035" stroke="#c084fc" stroke-width="2"/>
+  <circle cx="160" cy="140" r="18" fill="#c084fc" opacity="0.8"/>
+  <path d="M135 178 Q160 162 185 178" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Center: Script lines / Audio waveforms -->
+  <rect x="240" y="115" width="280" height="12" rx="6" fill="#818cf8" opacity="0.6"/>
+  <rect x="240" y="140" width="220" height="10" rx="5" fill="#c084fc" opacity="0.5"/>
+  <rect x="240" y="162" width="160" height="10" rx="5" fill="#a855f7" opacity="0.4"/>
+
+  <!-- Waveform lines -->
+  <path d="M240 195 L250 185 L260 205 L270 180 L280 200 L290 190 L300 210 L310 185 L320 200 L330 195 L340 180 L350 205 L360 190 L370 200" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Right: Status render card -->
+  <rect x="560" y="105" width="130" height="90" rx="12" fill="#090518" stroke="#818cf8" stroke-width="1" stroke-opacity="0.4"/>
+  <circle cx="625" cy="138" r="14" fill="#a855f7" opacity="0.2"/>
+  <polygon points="621,130 633,138 621,146" fill="#c084fc"/>
+  <text x="625" y="174" fill="#a855f7" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">SYNTHESIZING</text>
+
+  <!-- Description Banner -->
+  <rect x="70" y="295" width="660" height="115" rx="16" fill="url(#glass-ai)" stroke="#818cf8" stroke-width="1" stroke-opacity="0.3"/>
+  <text x="100" y="330" fill="#c084fc" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="2">HEYGEN / VIDEO AI TOOLS • SYNTHETIC MEDIA</text>
+  <text x="100" y="356" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="800">Prompt-Driven Video Generation &amp; Avatar Synthesis UI</text>
+  <text x="100" y="382" fill="#94a3b8" font-family="sans-serif" font-size="12">React • Next.js • TypeScript • Generative Video APIs • Asynchronous Pipelines</text>
+
+  <!-- Concept Badge -->
+  <rect x="570" y="25" width="190" height="26" rx="13" fill="#030712" fill-opacity="0.8" stroke="#c084fc" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="665" y="42" fill="#c084fc" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">VISUAL CONCEPT PREVIEW</text>
+</svg>

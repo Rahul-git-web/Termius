@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-space" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#0a1232"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="planet-cyan" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </radialGradient>
+    <radialGradient id="planet-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-space)"/>
+
+  <!-- Star dots -->
+  <circle cx="120" cy="80" r="1.5" fill="#ffffff" opacity="0.6"/>
+  <circle cx="280" cy="50" r="2" fill="#38bdf8" opacity="0.8"/>
+  <circle cx="450" cy="110" r="1" fill="#ffffff" opacity="0.5"/>
+  <circle cx="680" cy="70" r="1.8" fill="#a855f7" opacity="0.7"/>
+  <circle cx="720" cy="190" r="1.2" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="150" cy="380" r="1.5" fill="#ffffff" opacity="0.4"/>
+  <circle cx="620" cy="390" r="1.5" fill="#38bdf8" opacity="0.7"/>
+
+  <!-- Orbital Rings -->
+  <ellipse cx="400" cy="225" rx="340" ry="140" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 8"/>
+  <ellipse cx="400" cy="225" rx="230" ry="90" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.3"/>
+
+  <!-- Celestial Glow & Planet -->
+  <circle cx="400" cy="225" r="140" fill="url(#planet-glow)"/>
+  <circle cx="400" cy="225" r="54" fill="url(#planet-cyan)"/>
+
+  <!-- Planet Ring System -->
+  <ellipse cx="400" cy="225" rx="100" ry="24" fill="none" stroke="#67e8f9" stroke-width="3" stroke-opacity="0.7"/>
+
+  <!-- Orbiting Satellites / Data Nodes -->
+  <circle cx="220" cy="180" r="7" fill="#818cf8"/>
+  <circle cx="590" cy="260" r="9" fill="#c084fc"/>
+  <circle cx="310" cy="290" r="5" fill="#38bdf8"/>
+
+  <!-- UI Overlay Window Card Mockup -->
+  <rect x="70" y="290" width="660" height="120" rx="16" fill="url(#glass-card)" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.3"/>
+
+  <text x="100" y="325" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="2">SPACE EXPLORER • ASTRONOMICAL PLATFORM &amp; APIS</text>
+  <text x="100" y="352" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="800">Planets, Galaxies, Historic Expeditions &amp; Crew Directory</text>
+  <text x="100" y="378" fill="#94a3b8" font-family="sans-serif" font-size="12">Next.js 16 App Router • React 19 • MySQL 8.4 • Prisma ORM • Production REST APIs</text>
+
+  <!-- Visual Concept Badge -->
+  <rect x="580" y="30" width="180" height="26" rx="13" fill="#030712" fill-opacity="0.8" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="670" y="47" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">LIVE PROJECT &amp; APIS</text>
+</svg>

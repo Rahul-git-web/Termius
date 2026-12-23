@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  webpack: (config) => {
+    // Disable disk packfile caching to prevent ENOSPC on disk-constrained environments
+    config.cache = false;
+    return config;
+  },
 };
 
 export default nextConfig;

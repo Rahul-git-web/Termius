@@ -1,0 +1,206 @@
+// Space Explorer Database Schema
+// Database Engine: MySQL 8.4 LTS
+// Provider: mysql
+// Character Set: utf8mb4 | Collation: utf8mb4_unicode_ci
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// --------------------------------------------------
+// USER ACCOUNT MODEL
+// --------------------------------------------------
+model User {
+  id           String     @id @default(cuid())
+  name         String     @db.VarChar(120)
+  email        String     @unique @db.VarChar(191)
+  passwordHash String     @db.VarChar(255)
+  role         Role       @default(USER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Relationships
+  favorites    Favorite[]
+
+  @@map("users")
+}
+
+// --------------------------------------------------
+// SOLAR SYSTEM PLANET MODEL
+// --------------------------------------------------
+model Planet {
+  id              String     @id @default(cuid())
+  slug            String     @unique @db.VarChar(100)
+  name            String     @db.VarChar(100)
+  type            String     @db.VarChar(60) // Terrestrial, Gas Giant, Ice Giant
+  description     String     @db.Text
+  diameter        Float      // Mean diameter in kilometers (km)
+  distanceFromSun Float      // Distance from Sun in kilometers (km)
+  gravity         Float      // Surface gravity in meters per second squared (m/s^2)
+  temperature     Float      // Mean surface/cloud-top temperature in degrees Celsius (Â°C)
+  orbitalPeriod   Float      // Sidereal orbital period in Earth days
+  rotationPeriod  Float      // Sidereal rotation period in hours
+  moonCount       Int        @default(0) // Known natural satellites count
+  imagePath       String?    @db.VarChar(255)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  // Relationships
+  favorites       Favorite[]
+
+  @@map("planets")
+}
+
+// --------------------------------------------------
+// DEEP SPACE GALAXY MODEL
+// --------------------------------------------------
+model Galaxy {
+  id                 String     @id @default(cuid())
+  slug               String     @unique @db.VarChar(100)
+  name               String     @db.VarChar(120)
+  type               String     @db.VarChar(80) // Spiral, Barred Spiral, Elliptical, Lenticular, Irregular
+  description        String     @db.Text
+  distanceLightYears Float?     // Distance in light years (LY); null for Milky Way (internal observer)
+  constellation      String     @db.VarChar(100)
+  estimatedStars     String     @db.VarChar(100) // e.g. "100 - 400 billion", "1 trillion"
+  imagePath          String?    @db.VarChar(255)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  // Relationships
+  favorites          Favorite[]
+
+  @@map("galaxies")
+}
+
+// --------------------------------------------------
+// SPACE EXPEDITION MISSION MODEL
+// --------------------------------------------------
+model SpaceMission {
+  id            String             @id @default(cuid())
+  slug          String             @unique @db.VarChar(100)
+  name          String             @db.VarChar(150)
+  agency        String             @db.VarChar(150)
+  missionType   String             @db.VarChar(120)
+  status        String             @db.VarChar(50) // Active, Completed, Planned, Failed
+  launchDate    String             @db.VarChar(100)
+  endDate       String?            @db.VarChar(100)
+  destination   String             @db.VarChar(150)
+  description   String             @db.Text
+  launchVehicle String             @db.VarChar(150)
+  spacecraft    String             @db.VarChar(150)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  // Relationships
+  astronauts    AstronautMission[]
+  favorites     Favorite[]
+
+  @@map("space_missions")
+}
+
+// --------------------------------------------------
+// ASTRONAUT / COSMONAUT PROFILE MODEL
+// --------------------------------------------------
+model Astronaut {
+  id           String             @id @default(cuid())
+  slug         String             @unique @db.VarChar(100)
+  name         String             @db.VarChar(120)
+  nationality  String             @db.VarChar(100)
+  agency       String             @db.VarChar(150)
+  birthDate    String             @db.VarChar(100)
+  deathDate    String?            @db.VarChar(100)
+  biography    String             @db.Text
+  role         String             @db.VarChar(150)
+  portraitPath String             @db.VarChar(255)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  // Relationships
+  missions     AstronautMission[]
+  favorites    Favorite[]
+
+  @@map("astronauts")
+}
+
+// --------------------------------------------------
+// ASTRONAUT-MISSION JOIN MODEL
+// --------------------------------------------------
+model AstronautMission {
+  id             String       @id @default(cuid())
+  astronautId    String       @db.VarChar(191)
+  missionId      String       @db.VarChar(191)
+  assignmentRole String       @db.VarChar(150)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  // Foreign keys
+  astronaut      Astronaut    @relation(fields: [astronautId], references: [id], onDelete: Cascade)
+  mission        SpaceMission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  // Composite unique constraint: an astronaut cannot be assigned multiple times to the same mission
+  @@unique([astronautId, missionId])
+  @@index([missionId])
+  @@index([astronautId])
+  @@map("astronaut_missions")
+}
+
+// --------------------------------------------------
+// USER FAVORITE MODEL (Polymorphic Relation)
+// --------------------------------------------------
+model Favorite {
+  id          String        @id @default(cuid())
+  userId      String        @db.VarChar(191)
+  planetId    String?       @db.VarChar(191)
+  galaxyId    String?       @db.VarChar(191)
+  missionId   String?       @db.VarChar(191)
+  astronautId String?       @db.VarChar(191)
+  createdAt   DateTime      @default(now())
+
+  // Foreign keys with cascade delete
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planet      Planet?       @relation(fields: [planetId], references: [id], onDelete: Cascade)
+  galaxy      Galaxy?       @relation(fields: [galaxyId], references: [id], onDelete: Cascade)
+  mission     SpaceMission? @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  astronaut   Astronaut?    @relation(fields: [astronautId], references: [id], onDelete: Cascade)
+
+  // Enforce uniqueness per user and entity target
+  @@unique([userId, planetId])
+  @@unique([userId, galaxyId])
+  @@unique([userId, missionId])
+  @@unique([userId, astronautId])
+
+  @@index([userId])
+  @@index([planetId])
+  @@index([galaxyId])
+  @@index([missionId])
+  @@index([astronautId])
+  @@map("favorites")
+}
+
+// --------------------------------------------------
+// CONTACT FORM SUBMISSION MODEL
+// --------------------------------------------------
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(191)
+  subject   String   @db.VarChar(200)
+  message   String   @db.Text
+  status    String   @default("UNREAD") @db.VarChar(50) // UNREAD, READ, ARCHIVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("contact_messages")
+}

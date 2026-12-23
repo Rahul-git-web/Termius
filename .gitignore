@@ -1,7 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,32 +9,63 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing & Coverage
 /coverage
+test-results/
+screenshots/
+scripts/**/*.png
+scripts/**/*.jpg
+scripts/**/*.jpeg
 
-# next.js
+# Next.js Build Outputs
 /.next/
 /out/
-
-# production
 /build
 
-# misc
+# Misc & OS Files
 .DS_Store
-*.pem
+Thumbs.db
 
-# debug
+# Private Certificate Keys & Credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Database Dumps & Local Data
+*.sql
+*.dump
+*.sqlite
+*.db
+!prisma/migrations/**/*.sql
+
+# Debug & Execution Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Environment Variables & Secrets (Preserve .env.example)
 .env*
+*.env
+!.env.example
 
-# vercel
+# Vercel Deployment Metadata
 .vercel
+.vercel/
 
-# typescript
+# TypeScript Build Info
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated Prisma Engine Client (generated dynamically via postinstall)
+/src/generated/prisma
+
+# Local IDE & AI Tool Artifacts
+.claude/
+.windsurf/
+.vscode/
+.idea/

@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
+import { EducationSection } from "@/components/portfolio/EducationSection";
+import { Button } from "@/components/ui/Button";
+import { Send } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Professional Experience",
+  description:
+    "Review Rahul Yadav's professional software engineering experience, project contributions, and educational background.",
+};
+
+export default function ExperiencePage() {
+  return (
+    <PageContainer size="default" className="flex flex-col gap-12 py-8 sm:py-12">
+      <ExperienceSection />
+      <EducationSection />
+
+      {/* Bottom CTA */}
+      <div className="pt-6 border-t dark:border-white/[0.08] border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 className="text-base font-bold dark:text-white text-slate-900 mb-1">Interested in working together?</h3>
+          <p className="text-xs dark:text-slate-400 text-slate-600">
+            Let&apos;s connect to discuss opportunities and full-stack projects.
+          </p>
+        </div>
+        <Button
+          href="/contact"
+          variant="primary"
+          size="md"
+          icon={<Send className="w-4 h-4" />}
+          iconPosition="right"
+        >
+          Contact Me
+        </Button>
+      </div>
+    </PageContainer>
+  );
+}

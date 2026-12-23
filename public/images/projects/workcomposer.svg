@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-work" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="45%" stop-color="#0c1236"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="work-glow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass-composer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="panel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="800" height="450" fill="url(#bg-work)"/>
+
+  <!-- Radial Glow Behind Application Mockup -->
+  <circle cx="400" cy="180" r="280" fill="url(#work-glow)"/>
+
+  <!-- Ambient Grid Pattern Lines -->
+  <g opacity="0.1" stroke="#818cf8" stroke-width="0.75">
+    <line x1="80" y1="0" x2="80" y2="450"/>
+    <line x1="200" y1="0" x2="200" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="440" y1="0" x2="440" y2="450"/>
+    <line x1="560" y1="0" x2="560" y2="450"/>
+    <line x1="680" y1="0" x2="680" y2="450"/>
+    <line x1="0" y1="80" x2="800" y2="80"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="280" x2="800" y2="280"/>
+  </g>
+
+  <!-- Workspace Application Shell Mockup -->
+  <g transform="translate(100, 50)">
+    <!-- Browser Window Frame -->
+    <rect x="0" y="0" width="600" height="230" rx="12" fill="#090d24" stroke="#6366f1" stroke-width="1" stroke-opacity="0.3"/>
+
+    <!-- Window Header Bar -->
+    <rect x="0" y="0" width="600" height="32" rx="12" fill="#0f172a" opacity="0.9"/>
+    <!-- Window Controls -->
+    <circle cx="20" cy="16" r="4.5" fill="#ef4444" opacity="0.8"/>
+    <circle cx="36" cy="16" r="4.5" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="52" cy="16" r="4.5" fill="#10b981" opacity="0.8"/>
+
+    <!-- Search / Command Input Bar -->
+    <rect x="180" y="8" width="240" height="16" rx="8" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+    <text x="300" y="20" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">workcomposer.mydevsystems.com</text>
+
+    <!-- Sidebar -->
+    <rect x="0" y="32" width="130" height="198" fill="#080c1d" stroke="#1e293b" stroke-width="0.5"/>
+    <rect x="15" y="48" width="80" height="8" rx="4" fill="#6366f1" opacity="0.7"/>
+    <rect x="15" y="68" width="95" height="6" rx="3" fill="#334155"/>
+    <rect x="15" y="84" width="75" height="6" rx="3" fill="#334155"/>
+    <rect x="15" y="100" width="90" height="6" rx="3" fill="#334155"/>
+    <rect x="15" y="128" width="60" height="6" rx="3" fill="#6366f1" opacity="0.5"/>
+    <rect x="15" y="144" width="85" height="6" rx="3" fill="#334155"/>
+    <rect x="15" y="160" width="70" height="6" rx="3" fill="#334155"/>
+
+    <!-- Main Workspace Content Area -->
+    <!-- Column 1: Projects / Workspaces -->
+    <g transform="translate(145, 45)">
+      <rect x="0" y="0" width="135" height="170" rx="8" fill="url(#panel-grad)" stroke="#334155" stroke-width="0.7"/>
+      <rect x="12" y="12" width="60" height="6" rx="3" fill="#818cf8"/>
+      <!-- Composer Task Cards -->
+      <rect x="10" y="28" width="115" height="38" rx="6" fill="#1e293b" stroke="#4338ca" stroke-width="0.6"/>
+      <rect x="18" y="38" width="75" height="5" rx="2" fill="#cbd5e1"/>
+      <rect x="18" y="49" width="45" height="4" rx="2" fill="#64748b"/>
+
+      <rect x="10" y="74" width="115" height="38" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.6"/>
+      <rect x="18" y="84" width="85" height="5" rx="2" fill="#cbd5e1"/>
+      <rect x="18" y="95" width="55" height="4" rx="2" fill="#64748b"/>
+
+      <rect x="10" y="120" width="115" height="38" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.6"/>
+      <rect x="18" y="130" width="65" height="5" rx="2" fill="#cbd5e1"/>
+      <rect x="18" y="141" width="40" height="4" rx="2" fill="#64748b"/>
+    </g>
+
+    <!-- Column 2: In-Progress / Active Composer -->
+    <g transform="translate(295, 45)">
+      <rect x="0" y="0" width="140" height="170" rx="8" fill="url(#panel-grad)" stroke="#4338ca" stroke-width="0.8"/>
+      <rect x="12" y="12" width="75" height="6" rx="3" fill="#a855f7"/>
+      <!-- Active Task Card with Accent -->
+      <rect x="10" y="28" width="120" height="50" rx="6" fill="#1e293b" stroke="#818cf8" stroke-width="1"/>
+      <rect x="10" y="28" width="4" height="50" rx="2" fill="url(#accent-bar)"/>
+      <rect x="22" y="38" width="85" height="5" rx="2" fill="#f8fafc"/>
+      <rect x="22" y="49" width="60" height="4" rx="2" fill="#94a3b8"/>
+      <rect x="22" y="62" width="35" height="7" rx="3.5" fill="#4338ca"/>
+
+      <rect x="10" y="86" width="120" height="38" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.6"/>
+      <rect x="18" y="96" width="70" height="5" rx="2" fill="#cbd5e1"/>
+      <rect x="18" y="107" width="50" height="4" rx="2" fill="#64748b"/>
+    </g>
+
+    <!-- Column 3: Output / Analytics / Overview -->
+    <g transform="translate(450, 45)">
+      <rect x="0" y="0" width="135" height="170" rx="8" fill="url(#panel-grad)" stroke="#334155" stroke-width="0.7"/>
+      <rect x="12" y="12" width="65" height="6" rx="3" fill="#38bdf8"/>
+      <!-- Visual chart mockup -->
+      <polyline points="15,95 45,75 75,85 105,55 120,60" fill="none" stroke="#818cf8" stroke-width="2"/>
+      <circle cx="105" cy="55" r="3.5" fill="#a855f7"/>
+      <!-- Summary metrics -->
+      <rect x="12" y="115" width="110" height="18" rx="4" fill="#1e293b"/>
+      <rect x="20" y="121" width="50" height="5" rx="2.5" fill="#38bdf8" opacity="0.8"/>
+      <rect x="12" y="139" width="110" height="18" rx="4" fill="#1e293b"/>
+      <rect x="20" y="145" width="70" height="5" rx="2.5" fill="#818cf8" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Project Info Footer Glass Card Overlay -->
+  <rect x="70" y="295" width="660" height="115" rx="16" fill="url(#glass-composer)" stroke="#818cf8" stroke-width="1" stroke-opacity="0.3"/>
+  <text x="100" y="330" fill="#818cf8" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="2">WORKCOMPOSER • MODERN WEB APPLICATION</text>
+  <text x="100" y="356" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="800">Focused Workflow Organization &amp; Intuitive Productivity Interface</text>
+  <text x="100" y="382" fill="#94a3b8" font-family="sans-serif" font-size="12">Full Stack Web Application • Clean Interface • Productivity Management • Live at workcomposer.mydevsystems.com</text>
+
+  <!-- Visual Concept Badge -->
+  <rect x="570" y="25" width="190" height="26" rx="13" fill="#030712" fill-opacity="0.85" stroke="#818cf8" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="665" y="42" fill="#818cf8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">VISUAL CONCEPT PREVIEW</text>
+</svg>

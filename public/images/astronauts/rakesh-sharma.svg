@@ -1,0 +1,71 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="w-full h-full">
+  <defs>
+    <radialGradient id="spaceGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="70%" stop-color="#050814" />
+      <stop offset="100%" stop-color="#02040a" />
+    </radialGradient>
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="35%" stop-color="#0f172a" />
+      <stop offset="70%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="goldVisor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="25%" stop-color="#eab308" />
+      <stop offset="60%" stop-color="#ca8a04" />
+      <stop offset="100%" stop-color="#713f12" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Space Portal -->
+  <rect width="200" height="200" rx="24" fill="url(#spaceGrad)" />
+  <circle cx="35" cy="40" r="1" fill="#ffffff" opacity="0.6" />
+  <circle cx="165" cy="35" r="1.2" fill="#38bdf8" opacity="0.8" />
+  <circle cx="175" cy="130" r="0.8" fill="#ffffff" opacity="0.5" />
+  <circle cx="25" cy="150" r="1" fill="#c084fc" opacity="0.7" />
+
+  <!-- Outer Aura Ring -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#f97316" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4" />
+
+  <!-- Space Suit Shoulders & Torso -->
+  <path d="M40,195 Q55,148 100,148 Q145,148 160,195 Z" fill="url(#suitGrad)" stroke="#64748b" stroke-width="1.5" />
+
+  <!-- Chest Control Panel & Harness -->
+  <rect x="78" y="162" width="44" height="28" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1" />
+  <circle cx="88" cy="172" r="3" fill="#ef4444" />
+  <circle cx="100" cy="172" r="3" fill="#22c55e" />
+  <circle cx="112" cy="172" r="3" fill="#38bdf8" />
+  <rect x="85" y="180" width="30" height="4" rx="1.5" fill="#334155" />
+
+  <!-- Suit Collar / Helmet Neck Ring -->
+  <path d="M66,146 Q100,154 134,146" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+  <path d="M70,146 Q100,153 130,146" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Helmet Bubble Dome -->
+  <circle cx="100" cy="105" r="44" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+
+  <!-- Gold / Mirrored Visor -->
+  <ellipse cx="100" cy="106" rx="34" ry="26" fill="url(#goldVisor)" stroke="#facc15" stroke-width="1.5" />
+
+  <!-- Visor Glass Shine & Reflection -->
+  <ellipse cx="94" cy="98" rx="24" ry="12" fill="#ffffff" opacity="0.25" />
+          <!-- Earth reflection in visor -->
+        <circle cx="100" cy="118" r="16" fill="#0284c7" opacity="0.9" />
+        <path d="M92,112 Q97,109 104,113 Q108,120 102,126 Q95,123 92,112 Z" fill="#22c55e" opacity="0.85"/>
+        <path d="M70,95 Q100,85 130,95" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Agency / Title Badge -->
+  <rect x="58" y="16" width="84" height="18" rx="9" fill="#030712" stroke="#f97316" stroke-width="1" opacity="0.9" />
+  <text x="100" y="28.5" font-family="monospace" font-size="8" font-weight="700" fill="#f97316" text-anchor="middle" letter-spacing="1">ISRO / CCCP</text>
+
+  <!-- Name Caption -->
+  <rect x="30" y="178" width="140" height="16" rx="4" fill="#020617" opacity="0.85" />
+  <text x="100" y="190" font-family="sans-serif" font-size="9" font-weight="600" fill="#f8fafc" text-anchor="middle">Rakesh Sharma</text>
+</svg>
