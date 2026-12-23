@@ -32,13 +32,22 @@ function createPrismaClient(): PrismaClient {
     dbUser = decodeURIComponent(parsed.username || "");
     dbPassword = decodeURIComponent(parsed.password || "");
     dbName = parsed.pathname ? parsed.pathname.replace(/^\//, "") : "space_explorer";
+    const sslParam = parsed.searchParams.get("ssl");
+    const sslMode = parsed.searchParams.get("sslmode");
+    const sslAccept = parsed.searchParams.get("sslaccept");
     useSsl =
-      parsed.searchParams.get("ssl") === "true" ||
-      parsed.searchParams.get("sslmode") === "require" ||
-      parsed.searchParams.get("sslaccept") === "strict";
+      sslParam === "true" ||
+      sslParam === "1" ||
+      Boolean(sslParam && sslParam.includes("rejectUnauthorized")) ||
+      sslMode === "require" ||
+      sslMode === "verify-ca" ||
+      sslMode === "verify-identity" ||
+      sslAccept === "strict";
+    // Publicly trusted cloud CAs (e.g. TiDB Cloud, Aiven, Railway) verify cleanly
+    // with { rejectUnauthorized: true } using Node's built-in root store.
+    // Require DATABASE_CA_CERT only when explicitly requested for private CAs (e.g. DigitalOcean).
     requireCa =
       process.env.DATABASE_REQUIRE_CA === "true" ||
-      parsed.searchParams.get("sslaccept") === "strict" ||
       parsed.searchParams.get("require_ca") === "true";
   } catch {
     // Zero secret logging: do not log connection strings or credentials
@@ -72,7 +81,7 @@ function createPrismaClient(): PrismaClient {
     // Fail early with descriptive error if private CA is explicitly required but missing
     if (requireCa && (!normalizedCa || normalizedCa.length === 0)) {
       throw new Error(
-        "[Database Architecture] CRITICAL: Strict SSL connection requires a trusted CA certificate (DATABASE_REQUIRE_CA is enabled or sslaccept=strict), but DATABASE_CA_CERT is missing or empty."
+        "[Database Architecture] CRITICAL: DATABASE_REQUIRE_CA / require_ca=true requires a trusted CA certificate, but DATABASE_CA_CERT is missing or empty."
       );
     }
 
@@ -97,7 +106,8 @@ function createPrismaClient(): PrismaClient {
     password: dbPassword,
     database: dbName,
     connectionLimit,
-    connectTimeout: 10000,
+    connectTimeout: 15000,
+    acquireTimeout: 15000,
     ...(sslConfig ? { ssl: sslConfig } : {}),
   });
 

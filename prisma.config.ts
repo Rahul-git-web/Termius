@@ -3,12 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "prisma/config";
 
-// Explicitly load .env.local if present (Next.js local development override)
+// Load .env.local only when DATABASE_URL is not already provided by the shell / CI
 const localEnvPath = path.resolve(process.cwd(), ".env.local");
-if (fs.existsSync(localEnvPath)) {
+if (!process.env["DATABASE_URL"] && fs.existsSync(localEnvPath)) {
   config({
     path: localEnvPath,
-    override: true,
+    override: false,
   });
 }
 
